@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="김팔뚝의 디지털 명함">
+  <title>김팔뚝 | 디지털 명함</title>
+  <style>
+    :root {
+      --navy: #1d3a5f;
+      --muted: #617187;
+      --accent: #3b82f6;
+      --accent-dark: #2563eb;
+      --sky: #eff8ff;
+      --card: rgba(255, 255, 255, .94);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      color: var(--navy);
+      font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 12%, #d9f3ff 0 8%, transparent 26%),
+        radial-gradient(circle at 88% 88%, #dceeff 0 6%, transparent 24%),
+        linear-gradient(135deg, #f8fcff, #eef7ff);
+    }
+
+    .card {
+      position: relative;
+      width: min(100%, 440px);
+      overflow: hidden;
+      padding: 48px 38px 38px;
+      text-align: center;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 28px;
+      box-shadow: 0 18px 45px rgba(37, 99, 235, .14);
+      backdrop-filter: blur(8px);
+    }
+
+    .card::before {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 7px;
+      content: "";
+      background: linear-gradient(90deg, #38bdf8, #3b82f6, #818cf8);
+    }
+
+    .profile {
+      width: 130px;
+      height: 130px;
+      display: block;
+      margin: 0 auto 24px;
+      object-fit: cover;
+      border: 5px solid #fff;
+      border-radius: 50%;
+      box-shadow: 0 8px 20px rgba(29, 58, 95, .18);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.7rem, 6vw, 2.15rem);
+      letter-spacing: -.06em;
+    }
+
+    .organization {
+      margin: 9px 0 18px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 28px 0 32px;
+    }
+
+    .tag {
+      padding: 8px 13px;
+      color: #2563eb;
+      font-size: .88rem;
+      font-weight: 700;
+      background: var(--sky);
+      border-radius: 999px;
+    }
+
+    .email-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 54px;
+      gap: 9px;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      background: var(--accent);
+      border-radius: 14px;
+      box-shadow: 0 9px 16px rgba(59, 130, 246, .25);
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    .email-button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+    .email-button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 3px; }
+    .email-icon { width: 20px; height: 20px; fill: currentColor; }
+
+    @media (max-width: 380px) {
+      .card { padding: 40px 23px 27px; border-radius: 22px; }
+      .profile { width: 112px; height: 112px; margin-bottom: 20px; }
+      .tags { margin: 23px 0 27px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="name">
+    <img class="profile" src="image.png" alt="김팔뚝 프로필 사진">
+    <h1 id="name">김팔뚝</h1>
+    <p class="organization">중학교</p>
+    <p class="intro">공부하는 선생님</p>
+
+    <div class="tags" aria-label="관심사">
+      <span class="tag"># 과학</span>
+      <span class="tag"># 교육</span>
+      <span class="tag"># 학습</span>
+    </div>
+
+    <a class="email-button" href="mailto:ABC@DEF.COM" aria-label="김팔뚝에게 이메일 보내기">
+      <svg class="email-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+      이메일 보내기
+    </a>
+  </main>
+</body>
+</html>
